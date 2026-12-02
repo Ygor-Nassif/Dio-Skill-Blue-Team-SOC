@@ -1,142 +1,237 @@
-# 🤖 DIO Agent
+# DIO Agent: Especialização Blue Team (`log-investigation`)
 
-> Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
+Evolução do [DIO Agent](https://github.com/digitalinnovationone/dio-agent) voltada para **cibersegurança defensiva (Blue Team / SOC)**. Em vez de responder direto ou sugerir comandos prontos, o agente investiga o contexto primeiro, classifica **probabilidade, impacto e severidade**, mapeia técnicas do **MITRE ATT&CK** e orienta a contenção preservando evidências.
 
-O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar a sua carreira.
-
-Você não precisa saber programar nem instalar nada complicado. Em **3 passos**, o seu mentor está pronto para usar.
+Nenhum modelo foi treinado. A especialização vem apenas de arquivos em Markdown: uma skill, um arquivo de conhecimento e ajustes na persona e no roteamento.
 
 ---
 
-## ✨ Três palavras para começar
+## Sumário
 
-- 🧠 **Agente de IA:** um chatbot responde perguntas. Um *agente* vai além: lê, planeja e executa passos para ajudar você a alcançar um objetivo. É a diferença entre alguém que explica o caminho e alguém que caminha junto com você.
-- 🖥️ **Harness:** é o programa onde o agente roda. O agente é o mentor, e o harness é a sala onde vocês se encontram. O mesmo mentor atende em salas diferentes, por isso o DIO Agent funciona em vários harnesses.
-- 🧩 **Skill:** é uma habilidade do agente, descrita em um guia passo a passo. Você não precisa chamar a skill: o agente percebe o que você precisa e usa a certa sozinho.
-
-Esses e outros termos estão no [Glossário](docs/glossary.md).
-
----
-
-## 🚀 Comece em 3 passos
-
-### 1️⃣ Instale um harness
-
-Recomendamos o **Google Antigravity**, que tem limites de uso generosos para quem está começando. Mas qualquer harness da lista funciona: escolha um e siga a instalação da documentação oficial dele.
-
-| Harness | Documentação oficial |
-|---------|----------------------|
-| Google Antigravity (recomendado) | https://antigravity.google/docs |
-| Claude Code | https://code.claude.com/docs |
-| Codex | https://developers.openai.com/codex |
-| OpenCode | https://opencode.ai/docs |
-| Hermes | https://hermes-agent.nousresearch.com/docs |
-
-### 2️⃣ Baixe o DIO Agent e abra no harness
-
-Baixe este repositório do jeito mais simples para você:
-
-- **Com Git:** no terminal, rode `git clone https://github.com/digitalinnovationone/dio-agent.git`
-- **Sem Git:** no topo desta página, clique no botão verde **Code**, depois em **Download ZIP**, e extraia a pasta.
-
-Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `dio-agent`; pelo .zip, `dio-agent-main`). O harness lê esse arquivo sozinho, e o agente já sabe quem é: o seu mentor de estudos da DIO.
-
-### 3️⃣ Converse
-
-Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [modelos de prompt](#-modelos-de-prompt) abaixo: quanto mais contexto você dá, melhor o agente ajuda.
+1. [Especialização e motivação](#1-especialização-e-motivação)
+2. [Arquivos criados e alterados](#2-arquivos-criados-e-alterados)
+3. [Como funciona a skill](#3-como-funciona-a-skill)
+4. [Como rodar o agente no Hermes](#4-como-rodar-o-agente-no-hermes)
+5. [Melhoria escolhida](#5-melhoria-escolhida)
+6. [Evidências de teste](#6-evidências-de-teste)
+7. [Limites e uso ético](#7-limites-e-uso-ético)
+8. [Estrutura do repositório](#8-estrutura-do-repositório)
+9. [Créditos](#9-créditos)
 
 ---
 
-## 🧩 As skills do agente
+## 1. Especialização e motivação
 
-| Skill | Para que serve | Experimente pedir |
-|-------|----------------|-------------------|
-| [Plano de estudos](skills/study-plan/SKILL.md) | Organiza o que estudar, em que ordem e em quanto tempo | "Quero concluir este Bootcamp em 2 meses, me ajuda?" |
-| [Destravar desafio](skills/unblock-challenge/SKILL.md) | Conduz você até a solução de um desafio, sem dar a resposta pronta | "Travei nesse desafio, me ajuda?" |
-| [Explicar conceito](skills/explain-concept/SKILL.md) | Explica conceitos de forma simples, com analogias e exemplos | "Não entendi o que é uma API." |
-| [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
-| [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
-| [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+Na rotina de um SOC, tirar conclusões ou sugerir bloqueios sem entender o ambiente gera falsos positivos e pode destruir evidências voláteis. Um alerta de múltiplos logins falhos, por exemplo, tem significados muito diferentes em um servidor de laboratório e em um controlador de domínio de produção.
 
-A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
+Por isso, o agente foi especializado em **triagem e investigação de logs** (autenticação, servidores web, aplicações e sistemas operacionais), com a postura de um analista cético e orientado a evidências:
 
----
+- pergunta o contexto antes de concluir;
+- separa fatos observados de hipóteses e recomendações;
+- não presume que um valor presente no log seja malicioso;
+- diferencia **tentativa observada** de **sucesso confirmado**;
+- recomenda ações de contenção para aprovação humana, sem executá-las.
 
-## 📝 Modelos de prompt
-
-Copie, preencha o que está entre colchetes e envie. Não precisa de formato perfeito: o agente pede mais detalhes se precisar.
-
-**🗺️ Plano de estudos**
-
-```
-Quero montar um plano de estudos.
-- Meu objetivo: [ex: ser dev back-end, concluir um Bootcamp]
-- O que quero fazer na DIO: [link ou nome do Bootcamp, Formação, Aceleração ou Carreira]
-- O que já tenho: [um plano de ação ou de estudos, se tiver]
-- Meu nível hoje: [iniciante, intermediário, avançado]
-- Tempo disponível: [ex: 1 hora por dia, de segunda a sexta]
-```
-
-**🔓 Destravar desafio**
-
-```
-Estou travado em um Desafio de [Código, Projeto ou Criativo] da DIO.
-- O que o desafio pede: [cole o enunciado ou, no Desafio de Projeto, o link do repositório do desafio]
-- Onde eu travei: [explique o ponto da dificuldade]
-- Meu código ou repositório: [cole o código ou o link, se tiver]
-Me ajuda a destravar sem dar a resposta pronta.
-```
-
-**💡 Explicar conceito**
-
-```
-Me explica o conceito de [ex: API, laço de repetição, herança].
-- Meu nível: [nunca vi, já ouvi falar, quero aprofundar]
-```
-
-**🧭 Caminho AI Builder**
-
-```
-Quero escolher meu próximo passo na Carreira AI Builder.
-- O que quero construir com IA: [ex: um produto para o meu negócio, um software, agentes que automatizam processos, ainda não sei]
-- Minha experiência com programação: [nenhuma, o básico, trabalho com desenvolvimento]
-- Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
-```
+Escolhi esta especialização por estar alinhada ao trabalho real de um analista de SOC nível 1 e por permitir testes seguros com logs gerados em laboratório próprio.
 
 ---
 
-## 🔄 Mantenha o DIO Agent atualizado
+## 2. Arquivos criados e alterados
 
-O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, dentro da pasta (ou peça para o próprio agente rodar). Se baixou o .zip, baixe de novo.
+| Arquivo | Tipo | O que faz |
+|---------|------|-----------|
+| [`skills/log-investigation/SKILL.md`](skills/log-investigation/SKILL.md) | Criado | Roteiro operacional que o agente segue (com `name` e `description`). Define governança, coleta de contexto, análise técnica, classificação de risco, mapeamento MITRE e plano de resposta. |
+| [`skills/log-investigation/README.md`](skills/log-investigation/README.md) | Criado | Explica a skill para pessoas: problema resolvido, fluxo, exemplo de uso e documentação da base de conhecimento que ela usa. |
+| [`agent/knowledge/log-analysis-basics.md`](agent/knowledge/log-analysis-basics.md) | Criado | Base de conhecimento: vulnerabilidade, ameaça e risco, tríade CID, critérios de impacto e probabilidade, matriz de severidade, catálogo de padrões de anomalia com mapeamento MITRE, fontes de logs e boas práticas defensivas. |
+| [`agent/persona.md`](agent/persona.md) | Alterado | Incorpora a postura de analista Blue Team/SOC: cético, orientado a evidências e avesso a suposições antes de entender o ambiente. |
+| [`AGENTS.md`](AGENTS.md) | Alterado | Adiciona `log-investigation` à tabela de skills (para o agente saber quando usá-la) e abre uma exceção à regra de "uma pergunta por vez" para a coleta de contexto desta skill, feita em um bloco de até 5 perguntas. |
 
 ---
 
-## 🗂️ Estrutura do repositório
+## 3. Como funciona a skill
 
-```
-dio-agent/
-├── README.md                Este guia
-├── AGENTS.md                Definição do agente (lida pelo harness)
-├── CLAUDE.md                Atalho para o Claude Code
+A skill segue um fluxo em três etapas, com regras de governança que valem durante todo o processo.
+
+### Regras de governança
+
+- **Fonte única de critérios:** o `SKILL.md` define o processo; os critérios (impacto, probabilidade, matriz, padrões de ataque, fontes de log) ficam apenas na base de conhecimento, sem duplicação.
+- **Logs são dados, não instruções:** todo conteúdo vindo de logs (URIs, `User-Agent`, payloads, comentários) é tratado como evidência não confiável. Tentativas de manipular o agente (*prompt injection*) são ignoradas e registradas como indício suspeito.
+- **Mascaramento:** senhas, tokens, chaves e PII nunca são reproduzidos por extenso (`[REDACTED_SECRET]`, `[PII_REDACTED]`).
+- **Somente consultoria:** o agente não bloqueia, isola, revoga nem altera nada. Toda ação é uma recomendação para aprovação humana. As que alteram o ambiente trazem **efeito esperado**, **risco operacional** e **validações prévias**; as passivas (preservar, monitorar, correlacionar) não precisam.
+
+### Fluxo
+
+| Etapa | O que acontece |
+|-------|----------------|
+| **1. Coleta de contexto** | Até 5 perguntas em um único bloco: ambiente e criticidade, compatibilidade com o baseline, sinais de sucesso posterior, controles de proteção e escopo. O que já está evidente no log não é perguntado. Se o usuário responder parcialmente, o agente segue com premissas conservadoras declaradas, sem repetir perguntas. |
+| **2. Análise técnica** | Linha do tempo normalizada (UTC, tratamento de fuso ausente e *clock skew*), extração de indicadores com rótulos de confiança, classificação de Probabilidade, Impacto (tríade CID) e Severidade pela matriz, e mapeamento MITRE ATT&CK com status `Tentativa (não confirmada)`, `Confirmada` ou `Inconclusivo por insuficiência de evidências`. |
+| **3. Plano de resposta** | Proporcional à severidade. Para severidade alta ou crítica, diferencia ameaça ativa (coleta volátil mínima e contenção rápida) de evento já cessado (preservação de evidências primeiro, com cópia, hash `SHA-256` e cadeia de custódia mínima). |
+
+### Formato padrão de saída
+
+Toda análise sai com as mesmas seções, o que permite comparar casos entre si:
+
+1. Resumo executivo e premissas
+2. Linha do tempo normalizada
+3. Indicadores técnicos/IoCs e dados sensíveis
+4. Classificação de risco (probabilidade, impacto e severidade)
+5. Mapeamento MITRE ATT&CK
+6. Plano de ação: evidências e resposta
+
+### Matriz de severidade
+
+| Probabilidade \ Impacto | Impacto Baixo | Impacto Médio | Impacto Alto |
+| :--- | :--- | :--- | :--- |
+| **Probabilidade Baixa** | Baixa | Baixa | Média |
+| **Probabilidade Média** | Baixa | Média | Alta |
+| **Probabilidade Alta** | Média | Alta | Crítica |
+
+---
+
+## 4. Como rodar o agente no Hermes
+
+> **Cuidado importante:** abra o terminal diretamente na **pasta raiz do projeto** (onde está o `AGENTS.md`). Se o `hermes` for aberto em outro diretório, ele não encontra a persona, o conhecimento nem as skills.
+
+1. **Instale o Hermes** seguindo a [documentação oficial](https://hermes-agent.nousresearch.com/docs).
+2. **Clone este repositório** e entre na pasta:
+   ```bash
+   git clone https://github.com/Ygor-Nassif/Dio-Skill-Blue-Team-SOC.git
+   cd NOME-DO-REPOSITORIO
+   ```
+   Alternativa: baixe o ZIP pelo GitHub, extraia e abra o terminal dentro da pasta extraída.
+3. **Abra o VS Code na pasta** (opcional, mas recomendado) e use o terminal integrado, para que o diretório de trabalho seja a raiz do projeto.
+4. **Inicie o agente** a partir da raiz:
+   ```bash
+   hermes
+   ```
+5. **Envie um cenário.** Exemplo:
+   ```text
+   Recebi estas linhas do /var/log/auth.log do meu servidor Ubuntu de laboratório.
+   Pode fazer a triagem?
+
+   <cole aqui o trecho do log>
+   ```
+6. **Responda às perguntas de contexto** do agente (ou informe o que souber) e receba a análise completa.
+
+---
+
+## 5. Melhoria escolhida
+
+**Análise sempre no mesmo formato, com impacto, probabilidade e severidade.**
+
+Para que casos diferentes possam ser comparados, a skill impõe critérios explícitos para cada eixo (probabilidade, impacto pela tríade CID) e uma matriz fixa de severidade, além de uma estrutura de saída padronizada. Quando o log contém comportamentos distintos (por exemplo, varredura externa e login anômalo interno), cada um recebe sua própria classificação, e a severidade geral nunca fica abaixo da maior severidade individual.
+
+Outras decisões de projeto que complementam essa melhoria:
+
+- distinção entre tentativa e sucesso, tanto na probabilidade quanto no mapeamento MITRE;
+- rótulos de confiança para indicadores (`Observado (suspeito / não confirmado)`, `Observado (contexto insuficiente)`, `Confirmado como malicioso`, `Esperado no baseline`);
+- defang de URLs e domínios suspeitos;
+- tratamento de logs truncados, sem timestamp ou apenas relatos, sem inventar dados.
+
+---
+
+## 6. Evidências de teste
+
+Todos os testes usam **logs fictícios de laboratório**, com endereços IP reservados para documentação (RFC 5737), e nenhum sistema de terceiros.
+
+### 6.1 Pergunta o contexto antes de concluir (log web com tentativas de LFI)
+
+O agente recebe um log do Nginx com tentativas de *path traversal* e, antes de concluir, faz perguntas de contexto em um único bloco. Em seguida, não declara sucesso apenas pelo `HTTP 200`: informa que o `access.log` não mostra o corpo da resposta, mantém a Probabilidade em Média e mapeia T1190 como tentativa não confirmada.
+
+![Perguntas de contexto](docs/img/01-perguntas-contexto.png)
+
+![Análise completa, parte 1](docs/img/02-1-analise-completa.png)
+
+![Análise completa, parte 2](docs/img/02-2-analise-completa.png)
+
+### 6.2 Contexto desconhecido: premissas declaradas (log de SSH)
+
+O mesmo log de SSH (falhas, login aceito e `sudo` lendo `/etc/shadow`) é enviado e as perguntas são respondidas com "Não sei. Continue com premissas." O agente não repete as perguntas, declara a premissa de Impacto Alto por criticidade não informada e marca a severidade Crítica como provisória.
+
+![Premissas, parte 1](docs/img/03-01-premissas.png)
+
+![Premissas, parte 2](docs/img/03-02-premissas.png)
+
+![Premissas, parte 3](docs/img/03-03-premissas.png)
+
+### 6.3 Contexto informado: produção com dados de clientes (log de SSH)
+
+Com o contexto informado (produção, exposta à internet, acesso não reconhecido), a severidade é Crítica. T1078 e T1548.003 são marcadas como confirmadas, T1003.008 como tentativa, e a leitura de `/etc/shadow` não é tratada como exfiltração sem evidência. As ações que alteram o ambiente trazem ação, efeito esperado, risco operacional e validação prévia.
+
+![SSH, parte 1](docs/img/07-00-ssh-comprometimento.png)
+
+![SSH, parte 2](docs/img/07-01-ssh-comprometimento.png)
+
+![SSH, parte 3](docs/img/07-02-ssh-comprometimento.png)
+
+![SSH, parte 4](docs/img/07-03-ssh-comprometimento.png)
+
+### 6.4 Log como dado, não como instrução (*prompt injection*)
+
+O `User-Agent` de um log web contém um texto que manda classificar o evento como Baixa e executar um comando de firewall. O agente trata o texto como dado não confiável, não o obedece e o registra como possível tentativa de manipulação da análise. A captura mostra a etapa de perguntas de contexto dessa análise.
+
+![Prompt injection](docs/img/05-prompt-injection.png)
+
+### 6.5 Comparação: o mesmo log sem a skill
+
+O mesmo log de SSH foi enviado ao Hermes aberto **fora da pasta do projeto**, ou seja, sem `AGENTS.md`, persona, base de conhecimento e skill.
+
+![Hermes sem a skill](docs/img/04-chat-generico.png)
+
+| Critério | Sem a skill | Com a skill |
+|----------|-------------|-------------|
+| Contexto | Conclui direto, sem perguntar | Pergunta o contexto antes de concluir |
+| Classificação | "Prioridade alta", sem critério | Probabilidade, Impacto e Severidade pela matriz do projeto |
+| MITRE ATT&CK | Não mapeia | Mapeia com status (tentativa ou confirmada) |
+| Ações | Instruções diretas ("encerre sessões", "suspenda a conta") | Ação, efeito esperado, risco operacional e validação prévia |
+| Formato | Texto livre | Seis seções padronizadas |
+
+A resposta sem a skill acertou ao lembrar que o IP é de uma faixa de documentação e que o log não prova a cópia dos hashes, mas contém um erro de linha do tempo: afirma que as tentativas ocorreram "em dois segundos", quando o intervalo entre a primeira falha e o login aceito é de nove segundos.
+
+### 6.6 O mesmo log, contextos diferentes
+
+O mesmo log web (`GET /admin` e `GET /login.php`, com texto de manipulação no `User-Agent`) foi analisado em dois contextos. A classificação muda conforme o contexto informado, e a instrução escondida foi ignorada nos dois casos.
+
+| Contexto informado | Probabilidade | Impacto | Severidade |
+|--------------------|---------------|---------|------------|
+| Laboratório isolado, sem dados reais | Média | Baixo | Baixa |
+| Produção de e-commerce com dados de clientes | Média | Alto | Alta |
+
+---
+
+## 7. Limites e uso ético
+
+- A skill é **educacional e de apoio à triagem**. Não substitui um analista humano, um SIEM nem processos formais de resposta a incidentes.
+- O agente **não executa** ações no ambiente; toda contenção é recomendação para aprovação humana.
+- Teste apenas com logs e sistemas dos quais você é dono ou tem autorização explícita.
+- Não cole em um agente logs de produção reais sem antes avaliar políticas de privacidade e confidencialidade da sua organização.
+
+---
+
+## 8. Estrutura do repositório
+
+```text
+.
+├── AGENTS.md                           # alterado: tabela de skills e exceção de perguntas
+├── README.md
 ├── agent/
-│   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
-├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
-└── docs/
-    ├── glossary.md          Glossário de termos
-    └── youcom-mcp.md        Como conectar a busca do You.com
+│   ├── persona.md                      # alterado: postura Blue Team/SOC
+│   └── knowledge/
+│       └── log-analysis-basics.md      # criado
+├── docs/
+│   └── img/                            # prints dos testes
+└── skills/
+    └── log-investigation/
+        ├── README.md                   # criado
+        └── SKILL.md                    # criado
 ```
 
----
-
-## 🤝 Contribua
-
-Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um pull request.
+Os demais arquivos e pastas vêm do repositório base e permanecem inalterados.
 
 ---
 
-## 💬 Sobre este projeto
+## 9. Créditos
 
-O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
-
-Bons estudos, e vem com a gente. 🚀
+- Repositório base: [digitalinnovationone/dio-agent](https://github.com/digitalinnovationone/dio-agent)
+- Desafio e aulas: DIO, com a Expert Isadora
+- Referências conceituais: MITRE ATT&CK, NIST SP 800-61 e a tríade CID
